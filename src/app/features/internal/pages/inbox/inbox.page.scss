@@ -1,0 +1,10 @@
+.mono {
+  font-family: var(--gedoc-mono);
+  font-size: 0.85rem;
+}
+
+.row-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}

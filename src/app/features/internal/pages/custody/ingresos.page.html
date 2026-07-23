@@ -1,0 +1,78 @@
+<div class="custody-page">
+  <h1>Inicio de Tareas — Ingresos</h1>
+  <p class="sub">Confirme que el trámite se encuentra físicamente con usted (SLA: 8 horas).</p>
+
+  <div class="alert alert-warn">
+    Tiene 8 horas para confirmar. Si vence, el trámite se bloquea y debe solicitar reenvío al funcionario anterior.
+  </div>
+  @if (msg()) {
+    <div class="alert alert-ok">✓ {{ msg() }}</div>
+  }
+  @if (err()) {
+    <div class="alert alert-warn">{{ err() }}</div>
+  }
+
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Nº</th>
+            <th>Solicitante</th>
+            <th>Fojas</th>
+            <th>Límite confirm. (8h)</th>
+            <th>Confirmar / Reenviar</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (t of rows(); track t.id) {
+            <tr>
+              <td>
+                @if (isVencido(t)) {
+                  <span class="danger">●</span>
+                } @else {
+                  <span class="muted">●</span>
+                }
+              </td>
+              <td class="mono">
+                <a [routerLink]="['/app/tramites', t.numero]">{{ t.numero }}</a>
+              </td>
+              <td>
+                <div class="muted">{{ t.solicitante.identificacion }}</div>
+                {{ data.formatSolicitante(t) }}
+              </td>
+              <td>{{ t.fojas }}</td>
+              <td>
+                @if (t.fechaLimiteConfirmacion || t.fechaLimite; as lim) {
+                  <span [class.danger]="isVencido(t)">
+                    {{ lim | date: 'dd/MM/yyyy HH:mm' }}
+                    @if (isVencido(t)) {
+                      — TIEMPO VENCIDO
+                    }
+                  </span>
+                } @else {
+                  —
+                }
+              </td>
+              <td>
+                <input type="checkbox" [checked]="isSelected(t.id)" (change)="toggle(t.id)" />
+                @if (isVencido(t)) {
+                  <div class="danger muted">Reenviar</div>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (rows().length === 0) {
+      <p class="empty">No hay ingresos pendientes de confirmación.</p>
+    }
+    <div class="actions">
+      <button class="btn btn-primary" type="button" [disabled]="selected().size === 0" (click)="aceptar()">
+        Aceptar ({{ selected().size }})
+      </button>
+    </div>
+  </div>
+</div>

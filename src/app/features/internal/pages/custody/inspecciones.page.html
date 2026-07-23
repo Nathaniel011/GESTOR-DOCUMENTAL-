@@ -1,0 +1,37 @@
+<div class="custody-page">
+  <h1>Informe de Inspección</h1>
+  <p class="sub">Registre inspecciones realizadas o pendientes.</p>
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nº</th>
+            <th>Solicitante</th>
+            <th>Código catastral</th>
+            <th>Inspeccionado</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (t of rows(); track t.id) {
+            <tr>
+              <td class="mono">{{ t.numero }}</td>
+              <td>{{ data.formatSolicitante(t) }}</td>
+              <td>{{ t.codigoCatastral || '—' }}</td>
+              <td>
+                <input type="checkbox" [checked]="isChecked(t.id)" (change)="toggle(t.id)" />
+              </td>
+              <td>
+                <a [routerLink]="['/app/tramites', t.numero]">Ver</a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (rows().length === 0) {
+      <p class="empty">No hay inspecciones pendientes.</p>
+    }
+  </div>
+</div>

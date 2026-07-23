@@ -1,0 +1,25 @@
+.form {
+  display: grid;
+  gap: 1rem;
+  max-width: 40rem;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+}
+
+label span {
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.msg {
+  color: var(--gedoc-ok);
+}

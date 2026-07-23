@@ -1,0 +1,59 @@
+<div class="login-shell">
+  <div class="waves" aria-hidden="true"></div>
+
+  <form class="login-card" (ngSubmit)="submit()">
+    <header class="card-brand">
+      <div class="crest" aria-hidden="true">
+        <i class="pi pi-building"></i>
+      </div>
+      <h1>SISGETRA</h1>
+      <p>Sistema de Gestión de Trámites · Gestor Documental</p>
+      <hr />
+    </header>
+
+    <div class="card-form">
+      <h2>Ingresar</h2>
+      <p class="hint">Introduce tus credenciales</p>
+
+      <label class="input-wrap">
+        <i class="pi pi-user" aria-hidden="true"></i>
+        <input
+          [(ngModel)]="ci"
+          name="ci"
+          maxlength="7"
+          required
+          placeholder="Usuario / CI"
+          autocomplete="username"
+        />
+      </label>
+
+      <label class="input-wrap">
+        <i class="pi pi-lock" aria-hidden="true"></i>
+        <input
+          [(ngModel)]="password"
+          name="password"
+          [type]="showPassword() ? 'text' : 'password'"
+          required
+          placeholder="Contraseña"
+          autocomplete="current-password"
+        />
+        <button type="button" class="eye" (click)="togglePassword()" [attr.aria-label]="showPassword() ? 'Ocultar' : 'Mostrar'">
+          <i class="pi" [class.pi-eye]="!showPassword()" [class.pi-eye-slash]="showPassword()"></i>
+        </button>
+      </label>
+
+      @if (error()) {
+        <p class="err">{{ error() }}</p>
+      }
+
+      <button class="submit" type="submit" [disabled]="submitting()">
+        {{ submitting() ? 'Ingresando...' : 'Ingresar' }}
+      </button>
+
+      <p class="demo">
+        <strong>Demo:</strong> CI 4521890 · 3892145 · 5123678 · 4987654 · 0000001 — clave
+        <code>demo</code>
+      </p>
+    </div>
+  </form>
+</div>

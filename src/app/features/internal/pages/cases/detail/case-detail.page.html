@@ -1,0 +1,16 @@
+@if (item(); as caseFile) {
+  <gedoc-page-header
+    context="Expediente"
+    [title]="caseFile.subject"
+    [description]="caseFile.caseNumber + ' · ' + caseFile.status"
+  />
+
+  <gedoc-live-route [activeIndex]="stageIndex(caseFile.status)" />
+
+  <section class="meta">
+    <p><strong>Unidad actual:</strong> {{ caseFile.currentUnit || 'Sin asignar' }}</p>
+    <p><strong>Creado:</strong> {{ caseFile.createdAt || '—' }}</p>
+  </section>
+} @else {
+  <p>{{ error() || 'Cargando expediente…' }}</p>
+}

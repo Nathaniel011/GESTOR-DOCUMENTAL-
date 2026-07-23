@@ -1,0 +1,44 @@
+<h1 class="page-title">Coordinación / Inspecciones</h1>
+<p class="page-sub">SEICU 6.2.1.5 y módulo Inspecciones — programar cita, técnico y seguimiento.</p>
+
+<div class="card" style="margin-bottom:1rem">
+  <div class="card-bd grid-3">
+    <label class="field">
+      <span>Técnico / Inspector</span>
+      <input [(ngModel)]="tecnico" name="tecnico" />
+    </label>
+    <label class="field">
+      <span>Fecha</span>
+      <input [(ngModel)]="fecha" name="fecha" type="date" />
+    </label>
+    <label class="field">
+      <span>Hora</span>
+      <input [(ngModel)]="hora" name="hora" type="time" />
+    </label>
+  </div>
+  <div style="padding:0 1.1rem 1.1rem">
+    <button class="btn btn-primary" type="button">Programar inspección</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-hd"><h2>Trámites en programación / inspección</h2></div>
+  <table class="data-table">
+    <thead>
+      <tr><th>N°</th><th>Solicitante</th><th>Tarea</th><th>Fecha</th><th></th></tr>
+    </thead>
+    <tbody>
+      @for (t of data.tramites(); track t.id) {
+        @if (t.tareaActual.includes('INSPECCIÓN') || t.tareaActual.includes('PROGRAMAR')) {
+          <tr>
+            <td class="mono">{{ t.numero }}</td>
+            <td>{{ data.formatSolicitante(t) }}</td>
+            <td>{{ t.tareaActual }}</td>
+            <td>{{ t.fechaRegistro | date: 'dd/MM/yyyy' }}</td>
+            <td><a [routerLink]="['/app/tramites', t.numero]" class="link-owner">Abrir</a></td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,36 @@
+<div class="custody-page">
+  <h1>{{ titulo() }}</h1>
+  <p class="sub">{{ descripcion() }}</p>
+  <div class="card">
+    <p class="muted" style="margin-bottom: 1rem">Reingreso de expedientes al flujo de trabajo.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nº</th>
+            <th>Solicitante</th>
+            <th>Procedencia</th>
+            <th>Fecha</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (t of rows(); track t.id) {
+            <tr>
+              <td class="mono">
+                <a [routerLink]="['/app/tramites', t.numero]">{{ t.numero }}</a>
+              </td>
+              <td>{{ data.formatSolicitante(t) }}</td>
+              <td>{{ t.procedencia }}</td>
+              <td>{{ t.fechaRegistro | date: 'dd/MM/yyyy' }}</td>
+              <td>{{ t.estado }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (rows().length === 0) {
+      <p class="empty">No hay trámites en este bandeja.</p>
+    }
+  </div>
+</div>

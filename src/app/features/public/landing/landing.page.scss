@@ -1,0 +1,49 @@
+.hero {
+  min-height: calc(100vh - 4rem);
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  padding: 2rem clamp(1rem, 4vw, 4rem);
+  background:
+    linear-gradient(160deg, #eef2f5 0%, #f7f9fb 45%, #ffffff 100%),
+    radial-gradient(circle at 85% 15%, rgba(36, 90, 141, 0.12), transparent 40%);
+}
+
+.brand {
+  margin: 0;
+  font-family: var(--gedoc-display);
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  letter-spacing: 0.04em;
+  color: var(--gedoc-archive);
+  line-height: 1;
+}
+
+h1 {
+  margin: 0;
+  max-width: 18ch;
+  font-family: var(--gedoc-display);
+  font-weight: 550;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  color: var(--gedoc-ink);
+}
+
+.lede {
+  margin: 0;
+  max-width: 42ch;
+  color: #44505c;
+  font-size: 1.05rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.ghost {
+  color: var(--gedoc-archive);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

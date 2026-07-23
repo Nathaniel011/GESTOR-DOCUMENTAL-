@@ -1,0 +1,126 @@
+<section class="reportes">
+  <header class="reportes-head">
+    <h1 class="page-title">Reportes de Trabajo</h1>
+    <p class="page-sub">Informes vivos del store SISGETRA (ingresos / salidas / SLA 8 h)</p>
+  </header>
+
+  <div class="kpi-row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:0.65rem;margin-bottom:1.25rem">
+    <div class="card" style="padding:0.75rem;text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:0.75rem">
+      <div style="font-size:1.25rem;font-weight:700;color:#0f1e35">{{ resumen().total }}</div>
+      <div style="font-size:0.65rem;text-transform:uppercase;color:#64748b">Trámites</div>
+    </div>
+    <div class="card" style="padding:0.75rem;text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:0.75rem">
+      <div style="font-size:1.25rem;font-weight:700;color:#0f1e35">{{ resumen().confirmados }}</div>
+      <div style="font-size:0.65rem;text-transform:uppercase;color:#64748b">Confirmados</div>
+    </div>
+    <div class="card" style="padding:0.75rem;text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:0.75rem">
+      <div style="font-size:1.25rem;font-weight:700;color:#0f1e35">{{ resumen().pendientesConf }}</div>
+      <div style="font-size:0.65rem;text-transform:uppercase;color:#64748b">Pend. confirm.</div>
+    </div>
+    <div class="card" style="padding:0.75rem;text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:0.75rem">
+      <div style="font-size:1.25rem;font-weight:700;color:#dc2626">{{ resumen().vencidos }}</div>
+      <div style="font-size:0.65rem;text-transform:uppercase;color:#64748b">Vencidos 8h</div>
+    </div>
+    <div class="card" style="padding:0.75rem;text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:0.75rem">
+      <div style="font-size:1.25rem;font-weight:700;color:#d97706">{{ resumen().observados }}</div>
+      <div style="font-size:0.65rem;text-transform:uppercase;color:#64748b">Observados</div>
+    </div>
+  </div>
+
+  <div class="report-grid anim-stagger">
+    @for (r of reportes; track r.id) {
+      <button
+        type="button"
+        class="report-card"
+        [class.selected]="selected() === r.id"
+        (click)="select(r.id)"
+      >
+        <span class="report-icon" aria-hidden="true">
+          <i class="pi" [class]="r.icon"></i>
+        </span>
+        <span class="report-text">
+          <strong>{{ r.title }}</strong>
+          <small>{{ r.description }}</small>
+        </span>
+      </button>
+    }
+  </div>
+
+  @if (selected(); as id) {
+    <p-card
+      [header]="selectedMeta()?.title ?? 'Reporte'"
+      subheader="Configura el período y genera el informe"
+      styleClass="report-panel"
+    >
+      <div class="panel-filters">
+        <div class="field">
+          <label for="desde">Desde</label>
+          <p-datepicker
+            inputId="desde"
+            [(ngModel)]="desde"
+            dateFormat="dd/mm/yy"
+            [showIcon]="true"
+            styleClass="w-full"
+          />
+        </div>
+        <div class="field">
+          <label for="hasta">Hasta</label>
+          <p-datepicker
+            inputId="hasta"
+            [(ngModel)]="hasta"
+            dateFormat="dd/mm/yy"
+            [showIcon]="true"
+            styleClass="w-full"
+          />
+        </div>
+        <div class="field">
+          <label for="formato">Formato</label>
+          <p-select
+            inputId="formato"
+            [options]="formatos"
+            [(ngModel)]="formato"
+            optionLabel="label"
+            optionValue="value"
+            styleClass="w-full"
+          />
+        </div>
+      </div>
+
+      <div class="panel-actions">
+        <p-button label="Ver reporte" icon="pi pi-eye" (onClick)="generar()" />
+        <p-button
+          label="Exportar"
+          icon="pi pi-download"
+          severity="secondary"
+          [outlined]="true"
+          (onClick)="generar()"
+        />
+      </div>
+
+      @if (mostrarTabla()) {
+        <p-table [value]="filas()" styleClass="p-datatable-sm report-table" [tableStyle]="{ 'min-width': '40rem' }">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Tarea</th>
+              <th>Recibidos</th>
+              <th>Pendientes</th>
+              <th>Evac. sin obs.</th>
+              <th>Evac. con obs.</th>
+              <th>Avance</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-row>
+            <tr>
+              <td>{{ row.tarea }}</td>
+              <td>{{ row.recibidos }}</td>
+              <td class="warn">{{ row.pendientes }}</td>
+              <td class="ok">{{ row.sinObs }}</td>
+              <td class="warn">{{ row.conObs }}</td>
+              <td><strong>{{ row.avance }}</strong></td>
+            </tr>
+          </ng-template>
+        </p-table>
+      }
+    </p-card>
+  }
+</section>

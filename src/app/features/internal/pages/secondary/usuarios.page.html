@@ -1,0 +1,26 @@
+<div class="sec-page">
+  <h1>Usuarios y Roles</h1>
+  <p class="sub">Cuentas demo del prototipo (sin backend).</p>
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>CI</th>
+          <th>Nombre</th>
+          <th>Rol</th>
+          <th>Cargo</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (u of users; track u.id) {
+          <tr>
+            <td class="mono">{{ u.ci }}</td>
+            <td>{{ u.nombre }}</td>
+            <td>{{ u.rol }}</td>
+            <td>{{ u.cargo }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

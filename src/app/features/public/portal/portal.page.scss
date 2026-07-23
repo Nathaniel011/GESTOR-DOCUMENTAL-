@@ -1,0 +1,117 @@
+.portal {
+  min-height: 100vh;
+  background: linear-gradient(#f5f7fb, #eef2f7);
+}
+
+.ph {
+  background: white;
+  border-bottom: 1px solid #e5eaf1;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.brand > span {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.55rem;
+  background: #1d4ed8;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.brand strong { display: block; }
+.brand small { color: #64748b; font-size: 0.7rem; }
+
+.ph a {
+  color: #64748b;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+}
+
+main > p {
+  color: #64748b;
+}
+
+.search {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.search input {
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.75rem;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.list {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.1rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.item:hover {
+  border-color: #93c5fd;
+}
+
+.item p {
+  margin: 0.35rem 0;
+  font-size: 0.875rem;
+}
+
+.item small {
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+.item .badge {
+  margin-left: 0.5rem;
+}
+
+.arrow {
+  color: #94a3b8;
+  font-size: 1.25rem;
+}
+
+.empty {
+  text-align: center;
+  color: #94a3b8;
+  padding: 2rem;
+}

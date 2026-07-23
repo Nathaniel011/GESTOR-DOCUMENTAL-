@@ -1,0 +1,12 @@
+<section class="hero">
+  <p class="brand">GEDOC</p>
+  <h1>Gestión documental institucional</h1>
+  <p class="lede">
+    Registro ciudadano, ventanilla, expedientes y seguimiento con trazabilidad completa.
+  </p>
+  <div class="actions">
+    <p-button label="Portal ciudadano" (onClick)="enter('citizen')" />
+    <p-button label="Portal interno" severity="secondary" (onClick)="enter('internal')" />
+    <a routerLink="/seguimiento" class="ghost">Consultar seguimiento</a>
+  </div>
+</section>

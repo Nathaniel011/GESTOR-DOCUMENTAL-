@@ -1,0 +1,62 @@
+<h1 class="page-title">Crear Observación</h1>
+<p class="page-sub">SEICU 6.6 — observaciones TÉCNICA / LEGAL / INTERNA / INSTRUCCIÓN sobre el trámite en custodia.</p>
+
+@if (saved()) {
+  <div class="alert alert-info">✓ Observación registrada. El trámite pasa a estado OBSERVADO.</div>
+}
+@if (error()) {
+  <div class="alert alert-warn">{{ error() }}</div>
+}
+
+<div class="card">
+  <div class="card-bd" style="display:grid;gap:0.85rem;max-width:40rem">
+    <label class="field">
+      <span>Nº de trámite</span>
+      <input [(ngModel)]="numero" name="numero" />
+    </label>
+@if (tramite(); as t) {
+      <label class="field">
+        <span>Solicitante</span>
+        <input [value]="data.formatSolicitante(t)" readonly />
+      </label>
+      <p style="font-size:0.8rem;color:#64748b;margin:0">
+        Custodia: <strong>{{ t.estadoConfirmacion }}</strong> · Estado: <strong>{{ t.estado }}</strong> ·
+        Custodio: {{ t.funcionarioActual }}
+      </p>
+    }
+    <div>
+      <span style="font-size:0.75rem;font-weight:600;color:#475569">Tipo</span>
+      <div style="display:flex;gap:1rem;margin-top:0.4rem;flex-wrap:wrap">
+        @for (opt of ['LEGAL','TECNICA','INTERNA','INSTRUCCION']; track opt) {
+          <label><input type="radio" name="tipo" [value]="opt" [(ngModel)]="tipo" /> {{ opt }}</label>
+        }
+      </div>
+    </div>
+    <label class="field">
+      <span>Observación</span>
+      <textarea [(ngModel)]="texto" name="texto" rows="3" required></textarea>
+    </label>
+    <label class="field">
+      <span>Recomendación</span>
+      <textarea [(ngModel)]="recomendacion" name="recomendacion" rows="2" required></textarea>
+    </label>
+    <div class="alert alert-warn">LEGAL e INTERNA requieren recomendación. No use frases vagas ni caracteres de relleno.</div>
+
+    @if (prevObs().length > 0) {
+      <div style="border-top:1px solid #e2e8f0;padding-top:0.85rem">
+        <h3 style="margin:0 0 0.5rem;font-size:0.9rem">Observaciones anteriores</h3>
+        @for (o of prevObs(); track o.id) {
+          <div style="border-left:3px solid #fbbf24;padding-left:0.75rem;margin-bottom:0.65rem;font-size:0.85rem">
+            <strong>{{ o.tipo }}</strong> @if (o.resuelta) { (Resuelta) }
+            <p style="margin:0.25rem 0">{{ o.texto }}</p>
+            <small style="color:#94a3b8">{{ o.funcionario }}</small>
+          </div>
+        }
+      </div>
+    }
+
+    <div>
+      <button class="btn btn-primary" type="button" (click)="guardar()">Guardar</button>
+    </div>
+  </div>
+</div>

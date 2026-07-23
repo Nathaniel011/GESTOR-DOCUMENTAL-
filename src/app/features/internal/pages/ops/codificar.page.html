@@ -1,0 +1,39 @@
+<h1 class="page-title">Codificación / Códigos Catastrales</h1>
+<p class="page-sub">SEICU 6.7 — asociar códigos catastrales de origen/destino al trámite.</p>
+
+@if (saved()) {
+  <div class="alert alert-info">✓ Código catastral guardado (prototipo frontend).</div>
+}
+
+<div class="card">
+  <div class="card-bd" style="display:grid;gap:0.85rem;max-width:36rem">
+    <label class="field">
+      <span>Nº de trámite</span>
+      <input [(ngModel)]="numero" name="numero" />
+    </label>
+    @if (tramite(); as t) {
+      <label class="field">
+        <span>Correspondiente a</span>
+        <input [value]="data.formatSolicitante(t)" readonly />
+      </label>
+    }
+    <div>
+      <span style="font-size:0.75rem;font-weight:600;color:#475569">Estado</span>
+      <div style="display:flex;gap:1rem;margin-top:0.4rem;flex-wrap:wrap">
+        @for (e of ['PROCEDENTE','IMPROCEDENTE','REQUIERE_INSPECCION']; track e) {
+          <label><input type="radio" name="estado" [value]="e" [(ngModel)]="estado" /> {{ e.replace('_',' ') }}</label>
+        }
+      </div>
+    </div>
+    <div>
+      <span style="font-size:0.75rem;font-weight:600;color:#475569">Código (ZONA-MANZANA-PREDIO-SUBPREDIO)</span>
+      <div class="grid-2" style="margin-top:0.4rem;grid-template-columns:repeat(4,1fr)">
+        <input [(ngModel)]="zona" name="zona" />
+        <input [(ngModel)]="manzana" name="manzana" />
+        <input [(ngModel)]="predio" name="predio" />
+        <input [(ngModel)]="subpredio" name="subpredio" />
+      </div>
+    </div>
+    <button class="btn btn-primary" type="button" (click)="guardar()">Guardar</button>
+  </div>
+</div>

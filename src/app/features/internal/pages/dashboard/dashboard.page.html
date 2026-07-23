@@ -1,0 +1,109 @@
+<h1 class="page-title">Panel Principal</h1>
+<p class="page-sub">Resumen operativo del Sistema de Gestión Documental</p>
+
+@if (data.stats(); as s) {
+  <div class="metrics anim-stagger">
+    <article class="metric">
+      <div class="icon blue"><i class="pi pi-file" aria-hidden="true"></i></div>
+      <div>
+        <strong>{{ s.enProceso }}</strong>
+        <span>En proceso</span>
+      </div>
+    </article>
+    <article class="metric">
+      <div class="icon orange"><i class="pi pi-exclamation-triangle" aria-hidden="true"></i></div>
+      <div>
+        <strong>{{ s.observados }}</strong>
+        <span>Observados</span>
+      </div>
+    </article>
+    <article class="metric">
+      <div class="icon red"><i class="pi pi-clock" aria-hidden="true"></i></div>
+      <div>
+        <strong>{{ s.confirmacionVencida }}</strong>
+        <span>Confirmación vencida</span>
+      </div>
+    </article>
+    <article class="metric">
+      <div class="icon green"><i class="pi pi-check-circle" aria-hidden="true"></i></div>
+      <div>
+        <strong>{{ s.finalizados }}</strong>
+        <span>Finalizados</span>
+      </div>
+    </article>
+    <article class="metric">
+      <div class="icon purple"><i class="pi pi-map-marker" aria-hidden="true"></i></div>
+      <div>
+        <strong>{{ s.inspeccionesPend }}</strong>
+        <span>Inspecciones pend.</span>
+      </div>
+    </article>
+  </div>
+}
+
+<div class="layout anim-stagger">
+  <section class="card">
+    <div class="card-hd">
+      <h2>Trámites recientes</h2>
+      <a routerLink="/app/buscar">Ver todos</a>
+    </div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>N°</th>
+            <th>Propietario</th>
+            <th>Proceso</th>
+            <th>Tarea</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (t of data.recientes(); track t.id) {
+            <tr>
+              <td class="mono">{{ t.numero }}</td>
+              <td>
+                <a class="link-owner" [routerLink]="['/app/tramites', t.numero]">
+                  {{ data.formatSolicitante(t) }}
+                </a>
+              </td>
+              <td>{{ t.tipoLabel }}</td>
+              <td>{{ t.tareaActual }}</td>
+              <td>
+                <span [class]="badgeClass(t.estado)">• {{ t.estado.replace('_', ' ') }}</span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="card">
+      <div class="card-hd"><h2>Accesos rápidos</h2></div>
+      <div class="card-bd quick">
+        <a routerLink="/app/recepcion">→ Recepción de trámites</a>
+        <a routerLink="/app/preregistro">→ Validar pre-registros</a>
+        <a routerLink="/app/tareas">→ Tareas pendientes</a>
+        <a routerLink="/app/reasignar">→ Reasignar carga</a>
+        <a routerLink="/app/plantillas">→ Generar documentos</a>
+        <a routerLink="/app/auditoria">→ Ver auditoría</a>
+        <a routerLink="/app/reportes">→ Generar reporte</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd"><h2>Observaciones activas</h2></div>
+      <div class="card-bd obs">
+        @for (o of data.observacionesActivas(); track o.id) {
+          <article [class]="o.tipo === 'LEGAL' || o.tipo === 'TECNICA' ? 'obs-item warn' : 'obs-item info'">
+            <strong>{{ o.tipo }}</strong>
+            <p>{{ o.texto }}</p>
+            <time>{{ o.fecha | date: 'dd/MM/yyyy, h:mm a' }}</time>
+          </article>
+        }
+      </div>
+    </section>
+  </aside>
+</div>

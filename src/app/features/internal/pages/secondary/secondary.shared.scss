@@ -1,0 +1,187 @@
+.sec-page {
+  animation: fade-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sec-page h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f1e35;
+}
+
+.sub {
+  margin: 0.35rem 0 1rem;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.9rem;
+  padding: 1rem;
+  box-shadow: 0 6px 20px rgba(15, 30, 53, 0.05);
+}
+
+.card.warn {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.grid-2 {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .grid-2 {
+    grid-template-columns: 1fr 1.4fr;
+  }
+}
+
+.list-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  border-radius: 0.65rem;
+  padding: 0.75rem;
+  margin-bottom: 0.45rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+.list-item.active {
+  border-color: #3b6ea5;
+  background: #eff6ff;
+}
+
+.mono {
+  font-family: var(--gedoc-mono, monospace);
+  font-weight: 600;
+}
+
+.muted {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.meta-grid {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: 1fr 1fr;
+}
+
+.meta-grid div {
+  background: #f8fafc;
+  border-radius: 0.55rem;
+  padding: 0.65rem;
+  font-size: 0.85rem;
+}
+
+.kpi {
+  display: inline-flex;
+  flex-direction: column;
+  margin-right: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.kpi strong {
+  font-size: 1.25rem;
+  color: #0f1e35;
+}
+
+.kpi span {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.progress {
+  height: 0.45rem;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.4rem;
+}
+
+.progress > span {
+  display: block;
+  height: 100%;
+  background: #2563eb;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+th {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 28rem;
+}
+
+.form label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.form input {
+  border: 1px solid #d4deea;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+}
+
+.form button {
+  justify-self: start;
+  background: #0f1e35;
+  color: #fff;
+  border: 0;
+  border-radius: 0.55rem;
+  padding: 0.55rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ok {
+  color: #047857;
+  font-size: 0.85rem;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: #334155;
+  line-height: 1.6;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

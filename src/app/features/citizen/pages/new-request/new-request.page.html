@@ -1,0 +1,35 @@
+<gedoc-page-header
+  context="Portal ciudadano"
+  title="Nueva solicitud"
+  description="Complete el pre-registro. Recibirá un comprobante PDF al enviarlo."
+/>
+
+<form class="form" (ngSubmit)="submit()">
+  <label>
+    <span>1. Trámite</span>
+    <p-select
+      [options]="procedures()"
+      optionLabel="name"
+      optionValue="code"
+      [(ngModel)]="procedureCode"
+      name="procedureCode"
+      placeholder="Seleccione un trámite"
+      [style]="{ width: '100%' }"
+    />
+  </label>
+  <label>
+    <span>2. Asunto</span>
+    <input pInputText [(ngModel)]="subject" name="subject" required />
+  </label>
+  <label>
+    <span>3. Descripción</span>
+    <textarea pTextarea [(ngModel)]="description" name="description" rows="5"></textarea>
+  </label>
+  @if (message()) {
+    <p class="msg" role="status">{{ message() }}</p>
+  }
+  <div class="actions">
+    <p-button type="submit" label="Crear y enviar" [loading]="saving()" />
+    <a routerLink="/ciudadano/solicitudes">Ver mis solicitudes</a>
+  </div>
+</form>

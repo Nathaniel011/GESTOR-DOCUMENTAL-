@@ -1,0 +1,55 @@
+<div class="custody-page">
+  <h1>Salidas a Funcionarios</h1>
+  <p class="sub">Envío directo de expediente a un funcionario (mismo motor que Salidas / Remisiones).</p>
+  @if (msg()) {
+    <div class="alert alert-ok">✓ {{ msg() }}</div>
+  }
+  @if (err()) {
+    <div class="alert alert-warn">{{ err() }}</div>
+  }
+
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Salida</th>
+            <th>Nº</th>
+            <th>Solicitante</th>
+            <th>Destino (funcionario)</th>
+            <th>Observ.</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (t of rows(); track t.id) {
+            <tr>
+              <td>
+                <input type="checkbox" [checked]="isSelected(t.id)" (change)="toggle(t.id)" />
+              </td>
+              <td class="mono">{{ t.numero }}</td>
+              <td>{{ data.formatSolicitante(t) }}</td>
+              <td>
+                <select [(ngModel)]="destinoMap[t.id]" [name]="'f-' + t.id">
+                  <option value="">Seleccione...</option>
+                  @for (f of funcionarios; track f.id) {
+                    <option [value]="f.nombre">{{ f.nombre }}</option>
+                  }
+                </select>
+              </td>
+              <td>
+                <a class="btn btn-outline" [routerLink]="['/app/observar']" [queryParams]="{ nro: t.numero }">
+                  Observar
+                </a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" type="button" [disabled]="selected().size === 0" (click)="aceptar()">
+        Aceptar ({{ selected().size }})
+      </button>
+    </div>
+  </div>
+</div>

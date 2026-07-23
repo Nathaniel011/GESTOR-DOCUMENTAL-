@@ -1,0 +1,14 @@
+<div class="sec-page">
+  <h1>Proyectos y Metas</h1>
+  <p class="sub">Planificación — módulo secundario de apoyo.</p>
+  <div class="card">
+    @for (p of proyectos; track p.id) {
+      <div style="margin-bottom: 1.1rem">
+        <strong>{{ p.nombre }}</strong>
+        <div class="muted">{{ p.meta }} · {{ p.responsable }}</div>
+        <div class="progress"><span [style.width.%]="p.avance"></span></div>
+        <div class="muted" style="margin-top: 0.25rem">{{ p.avance }}% avance</div>
+      </div>
+    }
+  </div>
+</div>

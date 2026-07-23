@@ -1,0 +1,31 @@
+<gedoc-page-header
+  context="Portal ciudadano"
+  title="Mis solicitudes"
+  description="Pre-registros y comprobantes asociados a su cuenta."
+>
+  <a routerLink="/ciudadano/nueva" pButton label="Nueva solicitud"></a>
+</gedoc-page-header>
+
+<p-table [value]="items()" [paginator]="true" [rows]="8">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Código</th>
+      <th>Asunto</th>
+      <th>Estado</th>
+      <th></th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-item>
+    <tr>
+      <td class="mono">{{ item.trackingCode || item.id }}</td>
+      <td>{{ item.subject }}</td>
+      <td><gedoc-status-chip [value]="item.status" /></td>
+      <td>
+        <p-button size="small" label="PDF" (onClick)="receipt(item.id)" />
+      </td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <tr><td colspan="4">Aún no tiene solicitudes.</td></tr>
+  </ng-template>
+</p-table>

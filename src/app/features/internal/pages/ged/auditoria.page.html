@@ -1,0 +1,36 @@
+<h1 class="page-title">Auditoría</h1>
+<p class="page-sub">Bitácora de acciones sobre trámites, expedientes, observaciones y reasignaciones.</p>
+
+<div class="card">
+  <div class="table-scroll">
+    <table class="data-table audit-row">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Actor</th>
+          <th>Acción</th>
+          <th>Entidad</th>
+          <th>Detalle</th>
+          <th>Nivel</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (e of data.auditoria(); track e.id) {
+          <tr>
+            <td>{{ e.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ e.actor }}</td>
+            <td><strong>{{ e.accion }}</strong></td>
+            <td class="mono">{{ e.entidad }}</td>
+            <td>{{ e.detalle }}</td>
+            <td>
+              <p-tag
+                [value]="e.severidad.toUpperCase()"
+                [severity]="severity(e.severidad)"
+              />
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

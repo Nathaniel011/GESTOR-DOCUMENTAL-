@@ -1,0 +1,36 @@
+<div class="custody-page">
+  <h1>Seguimiento Personal</h1>
+  <p class="sub">Carga de trabajo por funcionario (vista jefatura).</p>
+  <div class="card">
+    <label class="field">
+      <span>Funcionario</span>
+      <input type="text" [(ngModel)]="funcionario" name="funcionario" placeholder="Nombre..." />
+    </label>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nº</th>
+            <th>Tarea</th>
+            <th>Estado</th>
+            <th>Confirmación</th>
+            <th>Custodio</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (t of rows(); track t.id) {
+            <tr>
+              <td class="mono">
+                <a [routerLink]="['/app/tramites', t.numero]">{{ t.numero }}</a>
+              </td>
+              <td>{{ t.tareaActual }}</td>
+              <td>{{ t.estado }}</td>
+              <td>{{ t.estadoConfirmacion }}</td>
+              <td>{{ t.funcionarioActual }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+.page-head {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1.5rem;
+  justify-items: start;
+}
+
+.context {
+  margin: 0;
+  color: #5a6673;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--gedoc-display);
+}
+
+.description {
+  margin: 0;
+  color: #44505c;
+}

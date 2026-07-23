@@ -1,0 +1,29 @@
+<gedoc-page-header
+  context="Portal interno"
+  title="Expedientes"
+  description="Listado de casos documentales con estado y unidad actual."
+/>
+
+<p-table [value]="cases()" [paginator]="true" [rows]="10">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Número</th>
+      <th>Asunto</th>
+      <th>Estado</th>
+      <th>Unidad</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-item>
+    <tr>
+      <td>
+        <a [routerLink]="['/interno/expedientes', item.id]" class="mono">{{ item.caseNumber }}</a>
+      </td>
+      <td>{{ item.subject }}</td>
+      <td><gedoc-status-chip [value]="item.status" tone="active" /></td>
+      <td>{{ item.currentUnit || '—' }}</td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <tr><td colspan="4">No hay expedientes visibles para su perfil.</td></tr>
+  </ng-template>
+</p-table>

@@ -1,0 +1,167 @@
+@if (tramite(); as t) {
+  <a routerLink="/app/tareas" class="back">← Volver a tareas</a>
+  <div class="head">
+    <div>
+      <h1 class="page-title">Trámite #{{ t.numero }}</h1>
+      <p class="page-sub">{{ t.tipoLabel }} · {{ t.tareaActual }}</p>
+    </div>
+    <div class="head-badges">
+      <span class="badge badge-info">{{ t.estado.replace('_', ' ') }}</span>
+      @if (data.diasRestantes(t); as d) {
+        <span
+          class="badge"
+          [class.badge-info]="data.slaClass(t) === 'ok'"
+          [class.badge-warn]="data.slaClass(t) === 'warn'"
+          [class.badge-danger]="data.slaClass(t) === 'danger'"
+        >
+          SLA {{ d }} d
+        </span>
+      }
+    </div>
+  </div>
+
+  @if (actionMsg()) {
+    <div class="alert alert-info">{{ actionMsg() }}</div>
+  }
+  @if (actionErr()) {
+    <div class="alert alert-warn">{{ actionErr() }}</div>
+  }
+
+  <section class="card actions-card">
+    <div class="card-hd">
+      <h2>Acciones de flujo</h2>
+      <p class="page-sub" style="margin:0.25rem 0 0">
+        Custodia: <strong>{{ t.estadoConfirmacion }}</strong>
+        · Use Ingresos / Salidas / Observar / Conclusión para el flujo completo
+      </p>
+    </div>
+    <div class="card-bd actions-row">
+      @for (a of acciones; track a.id) {
+        <button type="button" class="action-btn" (click)="ejecutar(a.id)">
+          <strong>{{ a.label }}</strong>
+          <small>{{ a.descripcion }}</small>
+        </button>
+      }
+    </div>
+  </section>
+
+  <div class="tabs-grid" style="margin-top:1rem">
+    <section class="card">
+      <div class="card-hd"><h2>Solicitante</h2></div>
+      <div class="card-bd meta">
+        <div><span>Nombre</span><strong>{{ data.formatSolicitante(t) }}</strong></div>
+        <div><span>CI</span><strong class="mono">{{ t.solicitante.identificacion }}</strong></div>
+        <div><span>Celular</span><strong>{{ t.solicitante.celular }}</strong></div>
+        <div><span>Dirección</span><strong>{{ t.solicitante.direccion }}</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd"><h2>General</h2></div>
+      <div class="card-bd meta">
+        <div><span>Procedencia</span><strong>{{ t.procedencia }}</strong></div>
+        <div><span>Fojas</span><strong>{{ t.fojas }}</strong></div>
+        <div><span>Funcionario</span><strong>{{ t.funcionarioActual }}</strong></div>
+        <div><span>Confirmación</span><strong>{{ t.estadoConfirmacion }}</strong></div>
+        <div><span>Registro</span><strong>{{ t.fechaRegistro | date: 'dd/MM/yyyy HH:mm' }}</strong></div>
+        <div style="grid-column:1/-1"><span>Referencia</span><strong>{{ t.referencia }}</strong></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="tabs-grid" style="margin-top:1rem">
+    <section class="card">
+      <div class="card-hd"><h2>Checklist de requisitos</h2></div>
+      <div class="card-bd checklist">
+        @for (r of requisitos(); track r.id) {
+          <label class="check-item" [class.ok]="r.cumplido" [class.miss]="!r.cumplido && r.obligatorio">
+            <i class="pi" [class.pi-check-circle]="r.cumplido" [class.pi-circle]="!r.cumplido" aria-hidden="true"></i>
+            <span>
+              <strong>{{ r.etiqueta }}</strong>
+              <small>{{ r.tipoDocumento }}{{ r.obligatorio ? ' · obligatorio' : ' · opcional' }}</small>
+            </span>
+          </label>
+        }
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd"><h2>Flujo de trabajo</h2></div>
+      <div class="card-bd timeline">
+        @for (fase of fases; track fase) {
+          <div class="step" [attr.data-state]="faseEstado(fase)">
+            <span class="dot"></span>
+            <div>
+              <strong>{{ fase }}</strong>
+              @if (faseEstado(fase) === 'current') {
+                <small>En curso · {{ t.funcionarioActual }}</small>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+
+  <div class="tabs-grid" style="margin-top:1rem">
+    <section class="card">
+      <div class="card-hd"><h2>Observaciones</h2></div>
+      <div class="card-bd">
+        @for (o of obs(); track o.id) {
+          <article class="obs">
+            <strong>{{ o.tipo }}</strong>
+            <p>{{ o.texto }}</p>
+            <small>{{ o.recomendacion }}</small>
+          </article>
+        } @empty {
+          <p style="color:#94a3b8;font-size:0.85rem">Sin observaciones</p>
+        }
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd"><h2>Proveídos</h2></div>
+      <div class="card-bd">
+        @for (p of proveidos(); track p.id) {
+          <article class="obs">
+            <p>{{ p.texto }}</p>
+            <small>{{ p.funcionario }} · {{ p.fecha | date: 'dd/MM/yyyy HH:mm' }}</small>
+          </article>
+        } @empty {
+          <p style="color:#94a3b8;font-size:0.85rem">Sin proveídos</p>
+        }
+        <div class="proveido-form">
+          <textarea [(ngModel)]="proveidoTexto" name="proveido" rows="2" placeholder="Nuevo proveído..."></textarea>
+          <p-button label="Agregar proveído" size="small" icon="pi pi-plus" (onClick)="agregarProveido()" />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  @if (expediente(); as exp) {
+    <section class="card" style="margin-top:1rem">
+      <div class="card-hd"><h2>Adjuntos / Expediente digital</h2></div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th>Documento</th><th>Tipo</th><th>Versión</th><th>Tamaño</th><th>Fecha</th></tr>
+          </thead>
+          <tbody>
+            @for (d of exp.documentos; track d.id) {
+              <tr>
+                <td>{{ d.nombre }}</td>
+                <td>{{ d.tipo }}</td>
+                <td>v{{ d.version }}</td>
+                <td>{{ d.tamano }}</td>
+                <td>{{ d.fecha }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+} @else {
+  <p>Trámite no encontrado.</p>
+  <a routerLink="/app/buscar">Volver a búsqueda</a>
+}

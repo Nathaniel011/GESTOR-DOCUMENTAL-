@@ -1,0 +1,71 @@
+<h1 class="page-title">Reasignar tareas</h1>
+<p class="page-sub">Redistribución de carga entre el equipo con motivo obligatorio y registro en auditoría.</p>
+
+@if (ok()) {
+  <div class="alert alert-info">Reasignación registrada. El funcionario destino fue notificado (demo).</div>
+}
+
+<div class="card form-card" style="margin-bottom:1rem;max-width:40rem">
+  <div class="card-hd"><h2>Nueva reasignación</h2></div>
+  <div class="card-bd">
+    <label class="field">
+      <span>Trámite</span>
+      <select [(ngModel)]="tramiteId" name="tramiteId">
+        @for (t of data.tareasPendientes(); track t.id) {
+          <option [value]="t.id">#{{ t.numero }} — {{ t.tareaActual }} ({{ t.funcionarioActual }})</option>
+        }
+      </select>
+    </label>
+    <label class="field">
+      <span>Funcionario destino</span>
+      <select [(ngModel)]="funcionario" name="funcionario">
+        @for (f of funcionarios; track f) {
+          <option [value]="f">{{ f }}</option>
+        }
+      </select>
+    </label>
+    <label class="field">
+      <span>Motivo</span>
+      <textarea [(ngModel)]="motivo" name="motivo" rows="3" placeholder="Ej. Redistribución de carga / licencia del funcionario"></textarea>
+    </label>
+    <div class="form-actions">
+      <p-button label="Reasignar" icon="pi pi-user-edit" (onClick)="guardar()" />
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-hd"><h2>Tareas pendientes del equipo</h2></div>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>N°</th>
+          <th>Tarea</th>
+          <th>Funcionario</th>
+          <th>Estado</th>
+          <th>SLA</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (t of data.tareasPendientes(); track t.id) {
+          <tr>
+            <td class="mono">{{ t.numero }}</td>
+            <td>{{ t.tareaActual }}</td>
+            <td>{{ t.funcionarioActual }}</td>
+            <td>{{ t.estado.replace('_', ' ') }}</td>
+            <td>
+              @if (data.diasRestantes(t); as d) {
+                <span [class]="'badge ' + (data.slaClass(t) === 'danger' ? 'badge-danger' : data.slaClass(t) === 'warn' ? 'badge-warn' : 'badge-info')">
+                  {{ d }} d
+                </span>
+              } @else {
+                —
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+<div class="custody-page">
+  <h1>Conclusión y/o Devolución de Trámite</h1>
+  <p class="sub">Cierre o envío externo del expediente.</p>
+  <div class="alert alert-warn">Ruta externa: Funcionario → Secretario → Dirección → Instancia externa</div>
+  @if (msg()) {
+    <div class="alert alert-ok">✓ {{ msg() }}</div>
+  }
+  @if (err()) {
+    <div class="alert alert-warn">{{ err() }}</div>
+  }
+
+  <div class="card form-max">
+    <label class="field">
+      <span>Nº de Trámite</span>
+      <input type="text" [(ngModel)]="numero" name="numero" />
+    </label>
+    <label class="field">
+      <span>Solicitante</span>
+      <input type="text" [value]="tramite() ? data.formatSolicitante(tramite()!) : ''" readonly />
+    </label>
+    <label class="field">
+      <span>Destino</span>
+      <select [(ngModel)]="destino" name="destino">
+        @for (d of destinos; track d) {
+          <option [value]="d">{{ d }}</option>
+        }
+      </select>
+    </label>
+    <label class="field">
+      <span>Motivo / observación</span>
+      <textarea rows="3" [(ngModel)]="motivo" name="motivo"></textarea>
+    </label>
+    <div class="field">
+      <span>Tipo</span>
+      <label><input type="radio" name="tipo" value="CONCLUSION" [(ngModel)]="tipo" /> Conclusión</label>
+      <label><input type="radio" name="tipo" value="DEVOLUCION" [(ngModel)]="tipo" /> Devolución</label>
+    </div>
+    @if (tramite(); as t) {
+      <p class="muted">Custodia: {{ t.estadoConfirmacion }} · Estado: {{ t.estado }}</p>
+    }
+    <div class="actions">
+      <button class="btn btn-primary" type="button" (click)="aceptar()" [disabled]="!tramite()">Aceptar</button>
+    </div>
+  </div>
+</div>

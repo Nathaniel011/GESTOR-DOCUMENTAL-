@@ -1,0 +1,42 @@
+<div class="portal">
+  <header class="ph">
+    <div class="brand">
+      <span>SG</span>
+      <div>
+        <strong>SISGETRA</strong>
+        <small>Portal del ciudadano · Gestor Documental</small>
+      </div>
+    </div>
+    <a routerLink="/login">Acceso funcionarios →</a>
+  </header>
+
+  <main>
+    <h1>Seguimiento de su trámite</h1>
+    <p>Consulte el estado y las fases de su expediente documental con su Cédula de Identidad.</p>
+
+    <form class="card search" (ngSubmit)="buscar()">
+      <input [(ngModel)]="ci" name="ci" placeholder="Ingrese su CI (7 dígitos)" maxlength="7" />
+      <button class="btn btn-primary" type="submit">Buscar</button>
+    </form>
+
+    <p class="hint">Prueba: 4521890 · 3892145 · 5123678 · 4235671</p>
+
+    @if (buscado() && resultados().length === 0) {
+      <p class="empty">No se encontraron trámites para ese CI.</p>
+    }
+
+    <div class="list">
+      @for (t of resultados(); track t.id) {
+        <a class="card item" [routerLink]="['/portal/tramite', t.numero]">
+          <div>
+            <strong class="mono">#{{ t.numero }}</strong>
+            <span class="badge badge-info">{{ t.estado.replace('_', ' ') }}</span>
+            <p>{{ t.tipoLabel }}</p>
+            <small>Fase: {{ t.tareaActual }} · {{ t.fechaRegistro | date: 'dd/MM/yyyy' }}</small>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+      }
+    </div>
+  </main>
+</div>

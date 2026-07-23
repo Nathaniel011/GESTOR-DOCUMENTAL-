@@ -1,0 +1,52 @@
+<a routerLink="/portal" class="back">← Volver</a>
+
+@if (tramite(); as t) {
+  <section class="card head">
+    <div>
+      <h1>Trámite #{{ t.numero }}</h1>
+      <p>{{ t.tipoLabel }}</p>
+      <p class="phase">Fase actual: {{ t.tareaActual }}</p>
+    </div>
+    <div class="pct">
+      <strong>{{ progreso() }}%</strong>
+      <span>completado</span>
+    </div>
+    <div class="bar"><i [style.width.%]="progreso()"></i></div>
+  </section>
+
+  @if (obs().length) {
+    <div class="alert alert-warn">
+      Su trámite tiene observaciones que requieren su atención.
+      @for (o of obs(); track o.id) {
+        <div style="margin-top:0.5rem">
+          <strong>{{ o.tipo }}:</strong> {{ o.texto }}
+          <div>→ {{ o.recomendacion }}</div>
+        </div>
+      }
+    </div>
+  }
+
+  <section class="card">
+    <div class="card-hd"><h2>Fases de su trámite</h2></div>
+    <div class="card-bd timeline">
+      @for (f of fases; track f.key) {
+        <div class="step" [attr.data-state]="estadoFase(f.key)">
+          <span class="dot"></span>
+          <div>
+            <strong>{{ f.label }}</strong>
+            <p>{{ f.desc }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="card meta">
+    <div><span>Solicitante</span><strong>{{ data.formatSolicitante(t) }}</strong></div>
+    <div><span>Registro</span><strong>{{ t.fechaRegistro | date: 'dd/MM/yyyy HH:mm' }}</strong></div>
+    <div><span>Dirección</span><strong>{{ t.solicitante.direccion }}</strong></div>
+    <div><span>Código catastral</span><strong class="mono">{{ t.codigoCatastral || '—' }}</strong></div>
+  </section>
+} @else {
+  <p>Trámite no encontrado.</p>
+}

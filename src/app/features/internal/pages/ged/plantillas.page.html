@@ -1,0 +1,26 @@
+<h1 class="page-title">Plantillas documentales</h1>
+<p class="page-sub">Generación de hoja de ruta, cargos, constancias y oficios a partir de plantillas oficiales.</p>
+
+@if (generated()) {
+  <div class="alert alert-info">{{ generated() }}</div>
+}
+
+<div class="module-grid anim-stagger">
+  @for (p of data.plantillas(); track p.id) {
+    <article class="module-card">
+      <span class="module-icon" aria-hidden="true"><i class="pi pi-file"></i></span>
+      <div style="flex:1;min-width:0">
+        <strong>{{ p.nombre }}</strong>
+        <small>{{ p.descripcion }}</small>
+        <div style="margin-top:0.65rem;display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center">
+          <p-tag [value]="p.categoria.replace('_', ' ')" severity="info" />
+          <p-tag [value]="p.formato" severity="secondary" />
+          <span style="font-size:0.72rem;color:#94a3b8">v{{ p.version }} · {{ p.actualizado }}</span>
+        </div>
+        <div style="margin-top:0.75rem">
+          <p-button label="Generar" size="small" icon="pi pi-download" (onClick)="generar(p.nombre)" />
+        </div>
+      </div>
+    </article>
+  }
+</div>

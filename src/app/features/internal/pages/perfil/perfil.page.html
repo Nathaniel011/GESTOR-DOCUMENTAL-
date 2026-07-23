@@ -1,0 +1,117 @@
+<div class="perfil-page">
+  <gedoc-page-header
+    title="Mi perfil"
+    subtitle="Cuenta individual · seguridad de acceso (frontend demo)"
+  />
+
+  <div class="perfil-grid">
+    <section class="hero-card">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="avatar" aria-hidden="true">{{ auth.initials() }}</div>
+      <div class="hero-body">
+        <h2>{{ auth.displayName() }}</h2>
+        <p class="cargo">{{ auth.currentUser()?.cargo }}</p>
+        <div class="chips">
+          <span class="chip">CI {{ auth.currentUser()?.ci }}</span>
+          <span class="chip muted">{{ auth.currentUser()?.rol }}</span>
+        </div>
+        <dl class="meta">
+          <div>
+            <dt>Repartición</dt>
+            <dd>{{ auth.currentUser()?.reparticion || '—' }}</dd>
+          </div>
+          <div>
+            <dt>Correo</dt>
+            <dd>{{ auth.currentUser()?.email || '—' }}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="pass-card">
+      <header class="pass-head">
+        <div class="icon-wrap" aria-hidden="true">
+          <i class="pi pi-key"></i>
+        </div>
+        <div>
+          <h3>Cambiar contraseña</h3>
+          <p>Actualice la clave asociada a su CI. Solo aplica en este navegador.</p>
+        </div>
+      </header>
+
+      <form class="pass-form" (ngSubmit)="submit()">
+        <label class="field">
+          <span>Contraseña actual</span>
+          <div class="input-wrap">
+            <i class="pi pi-lock" aria-hidden="true"></i>
+            <input
+              [(ngModel)]="actual"
+              name="actual"
+              [type]="showActual() ? 'text' : 'password'"
+              required
+              autocomplete="current-password"
+              placeholder="••••••••"
+            />
+            <button type="button" class="eye" (click)="showActual.set(!showActual())">
+              <i class="pi" [class.pi-eye]="!showActual()" [class.pi-eye-slash]="showActual()"></i>
+            </button>
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Nueva contraseña</span>
+          <div class="input-wrap">
+            <i class="pi pi-shield" aria-hidden="true"></i>
+            <input
+              [(ngModel)]="nueva"
+              name="nueva"
+              [type]="showNueva() ? 'text' : 'password'"
+              required
+              autocomplete="new-password"
+              placeholder="Mínimo 4 caracteres"
+            />
+            <button type="button" class="eye" (click)="showNueva.set(!showNueva())">
+              <i class="pi" [class.pi-eye]="!showNueva()" [class.pi-eye-slash]="showNueva()"></i>
+            </button>
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Confirmar nueva contraseña</span>
+          <div class="input-wrap">
+            <i class="pi pi-check-circle" aria-hidden="true"></i>
+            <input
+              [(ngModel)]="confirmacion"
+              name="confirmacion"
+              type="password"
+              required
+              autocomplete="new-password"
+              placeholder="Repita la nueva contraseña"
+            />
+          </div>
+        </label>
+
+        @if (error()) {
+          <p class="msg err">{{ error() }}</p>
+        }
+        @if (ok()) {
+          <p class="msg ok">{{ ok() }}</p>
+        }
+
+        <div class="actions">
+          <p-button
+            type="submit"
+            label="Guardar contraseña"
+            [loading]="saving()"
+            styleClass="save-btn"
+          />
+          <a routerLink="/app/inicio" class="link-back">Volver al inicio</a>
+        </div>
+
+        <p class="note">
+          Prototipo frontend: la contraseña por defecto de demo es <strong>demo</strong>.
+        </p>
+      </form>
+    </section>
+  </div>
+</div>

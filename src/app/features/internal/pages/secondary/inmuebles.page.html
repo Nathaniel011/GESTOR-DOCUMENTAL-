@@ -1,0 +1,48 @@
+<div class="sec-page">
+  <h1>Registro de Inmuebles</h1>
+  <p class="sub">Módulo secundario — consulta catastral de apoyo. Núcleo prioritario: Trámites + Expediente.</p>
+  <div class="card warn" style="margin-bottom: 1rem">
+    Catastro permanece como prototipo de apoyo. No se amplía GIS/SEICU hasta estabilizar el núcleo documental.
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <input
+        [(ngModel)]="busqueda"
+        name="busqueda"
+        placeholder="Código catastral o propietario..."
+        style="width:100%;margin-bottom:0.75rem;border:1px solid #d4deea;border-radius:0.5rem;padding:0.55rem 0.7rem;font:inherit"
+      />
+      @for (i of filtrados(); track i.codCatastral) {
+        <button
+          type="button"
+          class="list-item"
+          [class.active]="selected().codCatastral === i.codCatastral"
+          (click)="select(i)"
+        >
+          <div class="mono">{{ i.codCatastral }}</div>
+          <div class="muted">{{ i.propietarioNombre }}</div>
+        </button>
+      }
+    </div>
+
+    <div class="card">
+      <h2 class="mono" style="margin:0 0 0.25rem">{{ selected().codCatastral }}</h2>
+      <p class="muted" style="margin:0 0 1rem">{{ selected().direccion }}</p>
+      <div class="meta-grid">
+        <div><span class="muted">Zona</span><br />{{ selected().zona }}</div>
+        <div><span class="muted">Manzana</span><br />{{ selected().manzana }}</div>
+        <div><span class="muted">Predio</span><br />{{ selected().predio }}</div>
+        <div><span class="muted">Subpredio</span><br />{{ selected().subpredio }}</div>
+        <div><span class="muted">Superficie</span><br />{{ selected().superficie }} m²</div>
+        <div><span class="muted">Zona homogénea</span><br />{{ selected().zonaHomogenea }}</div>
+        <div><span class="muted">Propietario</span><br />{{ selected().propietarioNombre }}</div>
+        <div><span class="muted">CI</span><br />{{ selected().propietarioCI }}</div>
+        <div style="grid-column:1/-1">
+          <span class="muted">Valor catastral</span><br />
+          <strong>Bs. {{ selected().valorCatastral.toLocaleString('es-BO') }}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

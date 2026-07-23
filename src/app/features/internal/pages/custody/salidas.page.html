@@ -1,0 +1,69 @@
+<div class="custody-page">
+  <h1>Terminación de Tareas — Salidas</h1>
+  <p class="sub">Marque trámites terminados y seleccione destino (conducto regular).</p>
+
+  <div class="alert alert-warn">
+    Si el destino no es la siguiente tarea del conducto, registre primero una observación.
+  </div>
+  @if (msg()) {
+    <div class="alert alert-ok">✓ {{ msg() }}</div>
+  }
+  @if (err()) {
+    <div class="alert alert-warn">{{ err() }}</div>
+  }
+
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Salida</th>
+            <th>Nº</th>
+            <th>Solicitante</th>
+            <th>Tarea actual</th>
+            <th>Destino</th>
+            <th>Observ.</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (t of rows(); track t.id) {
+            <tr>
+              <td>
+                <input type="checkbox" [checked]="isSelected(t.id)" (change)="toggle(t.id)" />
+              </td>
+              <td class="mono">
+                <a [routerLink]="['/app/tramites', t.numero]">{{ t.numero }}</a>
+              </td>
+              <td>{{ data.formatSolicitante(t) }}</td>
+              <td>{{ t.tareaActual }}</td>
+              <td>
+                <select [(ngModel)]="destinoMap[t.id]" [name]="'dest-' + t.id">
+                  <option value="">SELECCIONE UN DESTINO</option>
+                  @if (nextHint(t); as next) {
+                    <option [value]="next">SIGUIENTE: {{ next }}</option>
+                  }
+                  @for (d of destinos; track d) {
+                    <option [value]="d">{{ d }}</option>
+                  }
+                </select>
+              </td>
+              <td>
+                <a class="btn btn-outline" [routerLink]="['/app/observar']" [queryParams]="{ nro: t.numero }">
+                  Observar
+                </a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (rows().length === 0) {
+      <p class="empty">No hay trámites con custodia confirmada listos para salida.</p>
+    }
+    <div class="actions">
+      <button class="btn btn-primary" type="button" [disabled]="selected().size === 0" (click)="aceptar()">
+        Aceptar ({{ selected().size }})
+      </button>
+    </div>
+  </div>
+</div>

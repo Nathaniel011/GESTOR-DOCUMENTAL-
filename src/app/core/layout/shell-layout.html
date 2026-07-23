@@ -1,0 +1,88 @@
+<div class="nexus" [class.menu-open]="menuOpen()">
+  <div
+    class="sidebar-backdrop"
+    [class.visible]="menuOpen()"
+    (click)="closeMenu()"
+    aria-hidden="true"
+  ></div>
+
+  <aside id="nexus-sidebar" class="sidebar" aria-label="Navegación principal">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <i class="pi pi-file"></i>
+      </div>
+      <strong class="brand-name">SISGETRA</strong>
+    </div>
+
+    <nav class="nav">
+      @for (item of nav; track item.path; let i = $index) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: item.path.endsWith('inicio') }"
+          [attr.title]="item.label"
+          [style.animation-delay.ms]="80 + i * 35"
+          class="nav-item"
+          (click)="closeMenu()"
+        >
+          <i class="pi nav-icon" [class]="item.icon" aria-hidden="true"></i>
+          <span class="nav-label">{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <button type="button" class="back-link" title="Atrás" (click)="goBack()">
+      <i class="pi pi-arrow-left nav-icon" aria-hidden="true"></i>
+      <span class="nav-label">Atrás</span>
+    </button>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button
+          type="button"
+          class="menu-toggle"
+          (click)="toggleMenu()"
+          [attr.aria-expanded]="menuOpen()"
+          aria-controls="nexus-sidebar"
+          aria-label="Abrir menú"
+        >
+          <i class="pi" [class.pi-times]="menuOpen()" [class.pi-bars]="!menuOpen()"></i>
+        </button>
+        <p class="crumb">SISGETRA / {{ crumb() }}</p>
+      </div>
+      <div class="user-block">
+        <a
+          class="notif-bell"
+          routerLink="/app/notificaciones"
+          [attr.title]="'Notificaciones (' + data.notificacionesNoLeidas() + ')'"
+          (click)="closeMenu()"
+        >
+          <i class="pi pi-bell" aria-hidden="true"></i>
+          @if (data.notificacionesNoLeidas(); as count) {
+            @if (count > 0) {
+              <span class="notif-badge">{{ count > 9 ? '9+' : count }}</span>
+            }
+          }
+        </a>
+        <a
+          class="user-name user-link"
+          routerLink="/app/perfil"
+          [attr.title]="'Mi perfil'"
+          (click)="closeMenu()"
+        >{{ auth.displayName() }}</a>
+        <p-button
+          label="Salir"
+          severity="secondary"
+          [text]="true"
+          size="small"
+          (onClick)="logout()"
+        />
+      </div>
+    </header>
+    <main class="content" [class.page-enter]="pageAnim()">
+      <router-outlet />
+    </main>
+  </div>
+</div>

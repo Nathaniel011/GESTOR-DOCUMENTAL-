@@ -1,0 +1,34 @@
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap">
+  <div>
+    <h1 class="page-title">Notificaciones</h1>
+    <p class="page-sub">Alertas de SLA, asignaciones, observaciones y pre-registros.</p>
+  </div>
+  <p-button label="Marcar todas leídas" severity="secondary" [outlined]="true" size="small" (onClick)="marcarTodas()" />
+</div>
+
+<div class="card">
+  <div class="card-bd">
+    @for (n of data.notificaciones(); track n.id) {
+      <article class="notif" [class.unread]="!n.leida">
+        <span class="notif-dot" aria-hidden="true"></span>
+        <div style="flex:1;min-width:0">
+          <strong>{{ n.titulo }}</strong>
+          <p>{{ n.mensaje }}</p>
+          <time>{{ n.fecha | date: 'dd/MM/yyyy HH:mm' }}</time>
+          <div style="margin-top:0.45rem;display:flex;gap:0.5rem;flex-wrap:wrap">
+            @if (n.link) {
+              <a class="link-owner" [routerLink]="n.link" (click)="marcar(n.id)">Abrir</a>
+            }
+            @if (!n.leida) {
+              <button type="button" class="btn btn-outline" style="padding:0.2rem 0.55rem;font-size:0.72rem" (click)="marcar(n.id)">
+                Marcar leída
+              </button>
+            }
+          </div>
+        </div>
+      </article>
+    } @empty {
+      <p style="color:#94a3b8;text-align:center;padding:1.5rem">Sin notificaciones</p>
+    }
+  </div>
+</div>

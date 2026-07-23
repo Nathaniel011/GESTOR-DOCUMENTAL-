@@ -1,0 +1,76 @@
+@switch (mode()) {
+  @case ('derivados') {
+    <h1 class="page-title">Memoriales / Trámites derivados</h1>
+    <p class="page-sub">Trámites derivados entre reparticiones (SEICU: trámites asociados y correspondencia).</p>
+  }
+  @case ('tareas') {
+    <h1 class="page-title">Tareas pendientes</h1>
+    <p class="page-sub">Bandeja del funcionario — Administración del flujo de trabajo SEICU.</p>
+  }
+  @case ('buscar') {
+    <h1 class="page-title">Buscar trámite</h1>
+    <p class="page-sub">Localice trámites por número, CI, nombre o código catastral.</p>
+  }
+  @case ('expedientes') {
+    <h1 class="page-title">Expedientes digitales</h1>
+    <p class="page-sub">Legajo documental vinculado a cada trámite (adjuntos SEICU).</p>
+  }
+}
+
+@if (mode() === 'buscar') {
+  <div class="card" style="margin-bottom: 1rem">
+    <div class="card-bd grid-3">
+      <label class="field">
+        <span>Criterio</span>
+        <select [(ngModel)]="criterio" name="criterio">
+          <option value="numero">Nº de trámite</option>
+          <option value="ci">CI solicitante</option>
+          <option value="nombre">Nombre</option>
+          <option value="referencia">Referencia</option>
+        </select>
+      </label>
+      <label class="field" style="grid-column: span 2">
+        <span>Parámetro</span>
+        <input [(ngModel)]="valor" name="valor" placeholder="Ej. 2205" />
+      </label>
+    </div>
+  </div>
+}
+
+<div class="card">
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>N°</th>
+          <th>Solicitante</th>
+          <th>Tipo</th>
+          <th>Tarea</th>
+          <th>Fecha</th>
+          <th>Estado</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (t of rows(); track t.id) {
+          <tr>
+            <td class="mono">{{ t.numero }}</td>
+            <td>
+              <a class="link-owner" [routerLink]="['/app/tramites', t.numero]">{{ data.formatSolicitante(t) }}</a>
+              <div style="font-size:0.7rem;color:#94a3b8">CI {{ t.solicitante.identificacion }}</div>
+            </td>
+            <td>{{ t.tipoLabel }}</td>
+            <td>{{ t.tareaActual }}</td>
+            <td>{{ t.fechaRegistro | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td><span [class]="badgeClass(t.estado)">{{ t.estado.replace('_', ' ') }}</span></td>
+            <td>
+              <a class="btn btn-outline" style="padding:0.3rem 0.6rem;font-size:0.75rem" [routerLink]="['/app/tramites', t.numero]">Abrir</a>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:2rem">Sin registros</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

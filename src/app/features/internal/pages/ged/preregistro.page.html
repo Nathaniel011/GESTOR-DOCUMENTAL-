@@ -1,0 +1,50 @@
+<h1 class="page-title">Pre-registro</h1>
+<p class="page-sub">Borradores de ingreso documental para validar en ventanilla y convertir a trámite formal.</p>
+
+@if (message()) {
+  <div class="alert alert-warn">{{ message() }}</div>
+}
+
+<div class="card">
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Tipo</th>
+          <th>Solicitante</th>
+          <th>Referencia</th>
+          <th>Adjuntos</th>
+          <th>Fecha</th>
+          <th>Estado</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of data.preRegistros(); track p.id) {
+          <tr>
+            <td class="mono">{{ p.codigo }}</td>
+            <td>{{ p.tipoLabel }}</td>
+            <td>
+              <div>{{ p.solicitanteNombre }}</div>
+              <div style="font-size:0.7rem;color:#94a3b8">CI {{ p.solicitanteCi }}</div>
+            </td>
+            <td>{{ p.referencia }}</td>
+            <td>{{ p.adjuntos }}</td>
+            <td>{{ p.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td>
+              <p-tag [value]="p.estado.replace('_', ' ')" [severity]="severity(p.estado)" />
+            </td>
+            <td>
+              @if (p.estado === 'PENDIENTE_VALIDACION') {
+                <p-button label="Convertir" size="small" icon="pi pi-check" (onClick)="convertir(p.id)" />
+              } @else if (p.estado === 'CONVERTIDO') {
+                <span style="font-size:0.75rem;color:#64748b">Ya convertido</span>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

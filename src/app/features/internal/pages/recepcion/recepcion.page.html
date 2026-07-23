@@ -1,0 +1,94 @@
+<h1 class="page-title">Recepción de Trámites</h1>
+<p class="page-sub">Iniciar trámite SEICU — perfil Recepción / Ventanilla. Genera Nº, solicitante, hoja de ruta y expediente.</p>
+
+@if (saved()) {
+  <div class="alert alert-info">✓ Trámite registrado. Expediente digital creado automáticamente.</div>
+}
+
+<div class="alert alert-warn">
+  Solo funcionarios de Recepción o Ventanilla pueden iniciar trámites. Verifique requisitos antes de registrar.
+</div>
+
+<form class="card" (ngSubmit)="guardar()">
+  <div class="card-hd"><h2>Datos del solicitante</h2></div>
+  <div class="card-bd grid-3">
+    <label class="field">
+      <span>Tipo identificación</span>
+      <select [(ngModel)]="tipoId" name="tipoId">
+        <option value="CI">CI</option>
+        <option value="NIT">NIT</option>
+        <option value="PASAPORTE">PASAPORTE</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Identificación (7–12)</span>
+      <input [(ngModel)]="ci" name="ci" required maxlength="12" />
+    </label>
+    <label class="field">
+      <span>Celular</span>
+      <input [(ngModel)]="celular" name="celular" required />
+    </label>
+    <label class="field">
+      <span>Apellido paterno</span>
+      <input [(ngModel)]="apellidoPaterno" name="apellidoPaterno" required />
+    </label>
+    <label class="field">
+      <span>Apellido materno</span>
+      <input [(ngModel)]="apellidoMaterno" name="apellidoMaterno" />
+    </label>
+    <label class="field">
+      <span>Nombres</span>
+      <input [(ngModel)]="nombres" name="nombres" required />
+    </label>
+    <label class="field" style="grid-column: span 2">
+      <span>Dirección</span>
+      <input [(ngModel)]="direccion" name="direccion" required />
+    </label>
+    <label class="field">
+      <span>Email</span>
+      <input [(ngModel)]="email" name="email" type="email" />
+    </label>
+  </div>
+
+  <div class="card-hd"><h2>Datos del trámite (hoja de ruta)</h2></div>
+  <div class="card-bd grid-3">
+    <label class="field" style="grid-column: span 2">
+      <span>Tipo de trámite SEICU</span>
+      <select [(ngModel)]="tipo" name="tipo">
+        @for (t of tipos; track t.value) {
+          <option [value]="t.value">{{ t.label }}</option>
+        }
+      </select>
+    </label>
+    <label class="field">
+      <span>Fojas</span>
+      <input [(ngModel)]="fojas" name="fojas" type="number" min="1" />
+    </label>
+    <label class="field">
+      <span>Código catastral</span>
+      <input [(ngModel)]="codigoCatastral" name="codigoCatastral" placeholder="004-0140-005-01" />
+    </label>
+    <label class="field">
+      <span>Procedencia</span>
+      <select [(ngModel)]="procedencia" name="procedencia">
+        <option>VENTANILLA ÚNICA</option>
+        <option>NOTARÍAS</option>
+        <option>CONTROL URBANO</option>
+        <option>ARCHIVOS</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Apoderado (opcional)</span>
+      <input [(ngModel)]="apoderado" name="apoderado" />
+    </label>
+    <label class="field" style="grid-column: 1 / -1">
+      <span>Referencia / motivo</span>
+      <textarea [(ngModel)]="referencia" name="referencia" rows="3" required></textarea>
+    </label>
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="btn btn-primary">Guardar datos</button>
+    <button type="button" class="btn btn-secondary">Generar hoja de ruta</button>
+  </div>
+</form>

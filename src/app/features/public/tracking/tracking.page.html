@@ -1,0 +1,15 @@
+<gedoc-page-header
+  context="Seguimiento público"
+  title="Ruta viva del trámite"
+  description="Consulte el avance con el código de seguimiento del comprobante."
+/>
+
+<form class="lookup" (ngSubmit)="lookup()">
+  <input pInputText [(ngModel)]="code" name="code" placeholder="Código de seguimiento" />
+  <p-button type="submit" label="Consultar" />
+</form>
+
+@if (found()) {
+  <gedoc-live-route [activeIndex]="active()" />
+  <p class="hint">Etapa estimada según el estado conocido del trámite.</p>
+}
